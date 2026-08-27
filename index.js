@@ -1,0 +1,10 @@
+const express=require("express");
+const session=require("express-session");
+const general=require("./router/general");
+const users=require("./router/users");
+const app=express(), PORT=process.env.PORT||5000;
+app.use(express.json()); app.use(express.urlencoded({extended:true}));
+app.use(session({secret:process.env.SESSION_SECRET||"book-review-secret",resave:false,saveUninitialized:false}));
+app.use("/",general); app.use("/",users);
+app.get("/",(req,res)=>res.json({message:"Express Book Review API"}));
+app.listen(PORT,()=>console.log(`Server running on http://localhost:${PORT}`));
